@@ -132,10 +132,13 @@ require_once '/var/www/src/includes/frontend/navbar.php';
   <div class="row justify-content-center">
 
     <div class="col-md-7 col-lg-5">
+      <div class="card auth-card"><div class="card-body p-4 p-md-5">
+      <div class="auth-icon">✨</div>
 
-      <h1 class="h3 mb-4">
+      <h1 class="h3 mb-1 text-center">
         Đăng ký tài khoản
       </h1>
+      <p class="text-secondary text-center mb-4">Tạo tài khoản để mua sắm nhanh hơn</p>
 
       <?php if ($errorMessage !== ''): ?>
 
@@ -228,11 +231,12 @@ require_once '/var/www/src/includes/frontend/navbar.php';
 
         <button
           type="submit"
-          class="btn btn-primary">
+          class="btn btn-primary w-100 py-2">
           Đăng ký
         </button>
 
       </form>
+      </div></div>
 
     </div>
 

@@ -2,6 +2,31 @@
 require_once '/var/www/src/config/session.php';
 require_once '/var/www/src/config/database.php';
 
+// Phân quyền
+require_once '/var/www/src/config/auth.php';
+require_login();
+
+// Không có quyền xem dashboard -> chuyển tới trang đầu tiên được phép
+if (!can('dashboard.view')) {
+  $fallbackPages = [
+    'orders.view'     => '/admin/orders/',
+    'products.view'   => '/admin/products/',
+    'categories.view' => '/admin/categories/',
+    'customers.view'  => '/admin/customer/',
+    'shippers.view'   => '/admin/shippers/',
+    'users.manage'    => '/admin/users/',
+  ];
+
+  foreach ($fallbackPages as $permission => $url) {
+    if (can($permission)) {
+      header('Location: ' . $url);
+      exit;
+    }
+  }
+
+  auth_forbidden();
+}
+
 $pageTitle = 'Dashboard Admin';
 
 // Đồng bộ múi giờ Việt Nam để "hôm nay", "tháng này" tính đúng

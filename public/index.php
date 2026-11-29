@@ -128,31 +128,14 @@ foreach ($products as $product) {
 
 ?>
 
-<link
-  href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
-  rel="stylesheet">
-<link
-  href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
-  rel="stylesheet">
-
 <style>
-  :root {
-    --brand: #0E7C66;
-    --brand-dark: #0A5F4F;
-    --brand-soft: #E3F3EE;
-    --ink: #16212B;
-    --muted: #5F6B78;
-    --line: #E3E8ED;
+  /* Màu lấy theo theme chung (public/assets/css/theme.css) */
+  .home-page {
+    --brand: #7c3aed;
+    --brand-dark: #6d28d9;
+    --brand-soft: #f3efff;
     --surface: #FFFFFF;
-    --page: #F3F5F7;
-    --hero: #12302B;
-    --accent: #F2B84B;
-  }
-
-  body {
-    background: var(--page);
-    color: var(--ink);
-    font-family: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --accent: #F59E0B;
   }
 
   .home-page {
@@ -164,6 +147,11 @@ foreach ($products as $product) {
      BANNER
   ========================================================= */
 
+
+  /* =========================================================
+   BANNER TRANG CHỦ
+========================================================= */
+
   .hero {
     display: flex;
     align-items: center;
@@ -173,9 +161,14 @@ foreach ($products as $product) {
     padding: 3rem 3.5rem;
     min-height: 320px;
     border-radius: 20px;
-    background: var(--hero);
+    background:
+      radial-gradient(circle at 85% 30%, rgba(245, 158, 11, .5), transparent 32%),
+      radial-gradient(circle at 70% 95%, rgba(20, 184, 166, .4), transparent 35%),
+      linear-gradient(120deg, #1e1b4b 0%, #5b21b6 45%, #c026d3 78%, #db2777 100%);
+    box-shadow: 0 25px 60px rgba(91, 33, 182, .30);
     color: #fff;
     overflow: hidden;
+    position: relative;
   }
 
   .hero-content {
@@ -188,12 +181,13 @@ foreach ($products as $product) {
     padding: .4rem .9rem;
     border-radius: 999px;
     background: rgba(255, 255, 255, .12);
-    color: #CFEBE3;
+    color: #FDE68A;
     font-size: .85rem;
     font-weight: 600;
   }
 
   .hero-content h1 {
+    color: #fff;
     margin: 0 0 1rem;
     font-size: 2.6rem;
     font-weight: 800;
@@ -203,7 +197,7 @@ foreach ($products as $product) {
 
   .hero-content p {
     margin: 0 0 1.75rem;
-    color: #BFD6D0;
+    color: #F5F3FF;
     font-size: 1.02rem;
     line-height: 1.7;
   }
@@ -214,8 +208,9 @@ foreach ($products as $product) {
     gap: .5rem;
     padding: .8rem 1.5rem;
     border-radius: 10px;
-    background: var(--accent);
-    color: #2B2108;
+    background: linear-gradient(135deg, #FBBF24, #F59E0B);
+    color: #1E1B4B;
+    box-shadow: 0 10px 24px rgba(245, 158, 11, .4);
     font-weight: 700;
     text-decoration: none;
     transition: background .2s ease;
@@ -223,8 +218,8 @@ foreach ($products as $product) {
 
   .hero-button:hover,
   .hero-button:focus-visible {
-    background: #F8CC78;
-    color: #2B2108;
+    background: #fff;
+    color: #6D28D9;
   }
 
   /* Ảnh sản phẩm / biểu tượng ở banner */
@@ -237,6 +232,7 @@ foreach ($products as $product) {
   }
 
   .hero-tile {
+    box-shadow: 0 15px 35px rgba(30, 27, 75, .25);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -329,8 +325,8 @@ foreach ($products as $product) {
     min-width: 1.7rem;
     padding: .1rem .5rem;
     border-radius: 999px;
-    background: #EEF1F4;
-    color: var(--muted);
+    background: #EDE9FE;
+    color: #6D28D9;
     font-size: .76rem;
     font-weight: 600;
     text-align: center;
@@ -388,7 +384,7 @@ foreach ($products as $product) {
   }
 
   .product-card:hover {
-    border-color: #B9C6CF;
+    border-color: #DDD6FE;
   }
 
   .product-image {
@@ -397,7 +393,7 @@ foreach ($products as $product) {
     align-items: center;
     justify-content: center;
     height: 200px;
-    background: #F6F8FA;
+    background: linear-gradient(135deg, #F5F3FF, #FDF2F8);
     overflow: hidden;
   }
 
@@ -474,6 +470,7 @@ foreach ($products as $product) {
   }
 
   .product-price {
+    color: #DB2777;
     margin-bottom: .3rem;
     font-size: 1.2rem;
     font-weight: 700;

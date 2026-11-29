@@ -1,4 +1,8 @@
 <?php
+// Phân quyền
+require_once '/var/www/src/config/auth.php';
+require_permission('customers.view');
+
 require_once '/var/www/src/config/session.php';
 require_once '/var/www/src/config/database.php';
 
@@ -158,6 +162,7 @@ require_once '/var/www/src/includes/admin/navbar.php';
               <td><?= e($customer['Country']) ?></td>
 
               <td>
+                <?php if (can('customers.manage')): ?>
                 <a
                   href="edit.php?id=<?= (int) $customer['CustomerID'] ?>"
                   class="btn btn-sm btn-warning">
@@ -186,6 +191,7 @@ require_once '/var/www/src/includes/admin/navbar.php';
                     Xóa
                   </button>
                 </form>
+                <?php endif; ?>
               </td>
             </tr>
           <?php endwhile; ?>

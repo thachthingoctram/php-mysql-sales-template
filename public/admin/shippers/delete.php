@@ -1,4 +1,8 @@
 <?php
+// Phân quyền
+require_once '/var/www/src/config/auth.php';
+require_permission('shippers.manage');
+
 require_once '/var/www/src/config/session.php';
 require_once '/var/www/src/config/database.php';
 

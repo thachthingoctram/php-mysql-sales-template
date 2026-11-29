@@ -8,6 +8,7 @@ services:
         volumes:
             - ./public:/var/www/html
             - ./src:/var/www/src
+            - ./database:/var/www/database:ro
         environment:
             MYSQL_DATABASE: ${MYSQL_DATABASE}
             MYSQL_USER: ${MYSQL_USER}
@@ -26,6 +27,7 @@ services:
             - mysql_data:/var/lib/mysql
             - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
             - ./database/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+            - ./database/auth.sql:/docker-entrypoint-initdb.d/03-auth.sql:ro
 
 volumes:
     mysql_data:

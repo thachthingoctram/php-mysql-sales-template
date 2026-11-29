@@ -1,4 +1,7 @@
 <?php
+// Phân quyền
+require_once '/var/www/src/config/auth.php';
+require_permission('products.manage');
 
 $pageTitle = 'Sửa sản phẩm';
 

@@ -1,4 +1,7 @@
 <?php
+// Phân quyền
+require_once '/var/www/src/config/auth.php';
+require_permission('products.view');
 
 $pageTitle = 'Quản lý sản phẩm';
 
@@ -41,11 +44,13 @@ require_once '/var/www/src/includes/admin/navbar.php';
 
     <h2>Quản lý sản phẩm</h2>
 
+    <?php if (can('products.manage')): ?>
     <a
       href="/admin/products/create.php"
       class="btn btn-primary">
       Thêm sản phẩm
     </a>
+    <?php endif; ?>
 
   </div>
 
@@ -192,6 +197,7 @@ require_once '/var/www/src/includes/admin/navbar.php';
 
             <td>
 
+              <?php if (can('products.manage')): ?>
               <a
                 href="/admin/products/edit.php?id=<?= $product['ProductID'] ?>"
                 class="btn btn-sm btn-warning">
@@ -220,6 +226,7 @@ require_once '/var/www/src/includes/admin/navbar.php';
                 </button>
 
               </form>
+              <?php endif; ?>
 
             </td>
 

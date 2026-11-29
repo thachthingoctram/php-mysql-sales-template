@@ -2,6 +2,7 @@
 
 require_once '/var/www/src/config/session.php';
 require_once '/var/www/src/config/database.php';
+require_once '/var/www/src/config/auth.php';
 
 $pageTitle = 'Đăng nhập';
 
@@ -32,6 +33,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $errorMessage =
       'Email không hợp lệ.';
+  } elseif (auth_is_staff_email($email)) {
+
+    /*
+     * Email thuộc tài khoản nhân viên (admin / bán hàng / kho):
+     * đăng nhập vào trang quản trị theo đúng vai trò.
+     */
+    $errorMessage =
+      auth_attempt($email, $password) ?? '';
+
+    if ($errorMessage === '') {
+      header('Location: /admin/');
+      exit;
+    }
   } else {
 
     $sql = "
@@ -100,72 +114,78 @@ require_once '/var/www/src/includes/frontend/navbar.php';
   <div class="row justify-content-center">
 
     <div class="col-md-7 col-lg-5">
+      <div class="card auth-card">
+        <div class="card-body p-4 p-md-5">
+          <div class="auth-icon">👋</div>
 
-      <h1 class="h3 mb-4">
-        Đăng nhập
-      </h1>
+          <h1 class="h3 mb-1 text-center">
+            Đăng nhập
+          </h1>
+          <p class="text-secondary text-center mb-4">Chào mừng bạn quay lại Sales Store</p>
 
-      <?php if (isset($_GET['registered'])): ?>
+          <?php if (isset($_GET['registered'])): ?>
 
-        <div class="alert alert-success">
-          Đăng ký thành công.
-          Bạn có thể đăng nhập.
+            <div class="alert alert-success">
+              Đăng ký thành công.
+              Bạn có thể đăng nhập.
+            </div>
+
+          <?php endif; ?>
+
+          <?php if ($errorMessage !== ''): ?>
+
+            <div class="alert alert-danger">
+              <?= htmlspecialchars($errorMessage) ?>
+            </div>
+
+          <?php endif; ?>
+
+          <form method="post">
+
+            <div class="mb-3">
+
+              <label
+                for="email"
+                class="form-label">
+                Email
+              </label>
+
+              <input
+                type="email"
+                class="form-control"
+                id="email"
+                name="email"
+                value="<?= htmlspecialchars($email) ?>"
+                required>
+
+            </div>
+
+            <div class="mb-3">
+
+              <label
+                for="password"
+                class="form-label">
+                Mật khẩu
+              </label>
+
+              <input
+                type="password"
+                class="form-control"
+                id="password"
+                name="password"
+                required>
+
+            </div>
+
+            <button
+              type="submit"
+              class="btn btn-primary w-100 py-2">
+              Đăng nhập
+            </button>
+
+          </form>
         </div>
-
-      <?php endif; ?>
-
-      <?php if ($errorMessage !== ''): ?>
-
-        <div class="alert alert-danger">
-          <?= htmlspecialchars($errorMessage) ?>
-        </div>
-
-      <?php endif; ?>
-
-      <form method="post">
-
-        <div class="mb-3">
-
-          <label
-            for="email"
-            class="form-label">
-            Email
-          </label>
-
-          <input
-            type="email"
-            class="form-control"
-            id="email"
-            name="email"
-            value="<?= htmlspecialchars($email) ?>"
-            required>
-
-        </div>
-
-        <div class="mb-3">
-
-          <label
-            for="password"
-            class="form-label">
-            Mật khẩu
-          </label>
-
-          <input
-            type="password"
-            class="form-control"
-            id="password"
-            name="password"
-            required>
-
-        </div>
-
-        <button
-          type="submit"
-          class="btn btn-primary">
-          Đăng nhập
-        </button>
-
-      </form>
+      </div>
 
     </div>
 

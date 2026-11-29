@@ -1,4 +1,8 @@
 <?php
+// Phân quyền
+require_once '/var/www/src/config/auth.php';
+require_permission('shippers.view');
+
 require_once '/var/www/src/config/session.php';
 require_once '/var/www/src/config/database.php';
 
@@ -50,9 +54,11 @@ require_once '/var/www/src/includes/admin/navbar.php';
   <div class="d-flex justify-content-between align-items-center mb-4">
     <h2 class="mb-0">Quản lý đơn vị vận chuyển</h2>
 
+    <?php if (can('shippers.manage')): ?>
     <a href="/admin/shippers/create.php" class="btn btn-primary">
       Thêm đơn vị vận chuyển
     </a>
+    <?php endif; ?>
   </div>
 
   <?php if ($message !== ''): ?>
@@ -120,6 +126,7 @@ require_once '/var/www/src/includes/admin/navbar.php';
                   </td>
 
                   <td>
+                    <?php if (can('shippers.manage')): ?>
                     <a
                       href="/admin/shippers/edit.php?id=<?= (int) $shipper['ShipperID'] ?>"
                       class="btn btn-sm btn-warning">
@@ -148,6 +155,7 @@ require_once '/var/www/src/includes/admin/navbar.php';
                         Xóa
                       </button>
                     </form>
+                    <?php endif; ?>
                   </td>
                 </tr>
               <?php endwhile; ?>

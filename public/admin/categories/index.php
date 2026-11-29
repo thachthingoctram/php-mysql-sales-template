@@ -1,4 +1,7 @@
 <?php
+// Phân quyền
+require_once '/var/www/src/config/auth.php';
+require_permission('categories.view');
 
 $pageTitle = 'Quản lý danh mục';
 
@@ -27,9 +30,11 @@ require_once '/var/www/src/includes/admin/navbar.php';
 
     <h2>Quản lý danh mục</h2>
 
+    <?php if (can('categories.manage')): ?>
     <a href="/admin/categories/create.php" class="btn btn-primary">
       Thêm danh mục
     </a>
+    <?php endif; ?>
 
   </div>
 
@@ -66,6 +71,7 @@ require_once '/var/www/src/includes/admin/navbar.php';
 
             <td>
 
+              <?php if (can('categories.manage')): ?>
               <a href="/admin/categories/edit.php?id=<?= $category['CategoryID'] ?>" class="btn btn-sm btn-warning">
                 Sửa
               </a>
@@ -86,6 +92,7 @@ require_once '/var/www/src/includes/admin/navbar.php';
                   Xóa
                 </button>
               </form>
+              <?php endif; ?>
 
             </td>
 

@@ -1,4 +1,8 @@
 <?php
+// Phân quyền
+require_once '/var/www/src/config/auth.php';
+require_permission($_SERVER['REQUEST_METHOD'] === 'POST' ? 'orders.manage' : 'orders.view');
+
 require_once '/var/www/src/config/database.php';
 
 $orderID = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
@@ -288,6 +292,7 @@ require_once '/var/www/src/includes/admin/header.php';
 
       <hr>
 
+      <?php if (can('orders.manage')): ?>
       <form method="POST"
         action="detail.php?id=<?= (int) $orderID ?>"
         class="row g-3 align-items-end">
@@ -320,6 +325,7 @@ require_once '/var/www/src/includes/admin/header.php';
           </button>
         </div>
       </form>
+      <?php endif; ?>
     </div>
   </div>
 
