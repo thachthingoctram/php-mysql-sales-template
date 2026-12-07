@@ -1,0 +1,286 @@
+/* =========================================================
+   GIAO DIỆN ADMIN — tinh chỉnh cho hài hòa
+   Nạp SAU theme.css, chỉ dùng cho các trang /admin.
+   Header/footer/nền dùng chung kiểu với trang khách hàng (theme.css).
+========================================================= */
+
+/* Khoảng cách đầu trang đồng nhất giữa các trang */
+body.theme-admin:not(.auth-page) > .container,
+body.theme-admin:not(.auth-page) > .container-fluid,
+body.theme-admin:not(.auth-page) > main,
+body.theme-admin:not(.auth-page) > div > .container {
+    margin-top: 0 !important;
+    padding-top: 2rem !important;
+    padding-bottom: 1rem;
+}
+
+/* ---------------- NAVBAR & FOOTER ----------------
+   Dùng chung kiểu với trang khách hàng:
+   - navbar: .store-navbar (nền trắng kính mờ) — định nghĩa trong theme.css
+   - footer: .app-footer.store-footer (nền tím đậm, nhiều cột)
+   Ở đây chỉ bổ sung phần riêng của admin (nhiều mục menu hơn).
+--------------------------------------------------- */
+
+body.theme-admin {
+    --admin-max: 1440px;
+    --admin-gutter: 1.5rem;
+    --nav-h: 40px;
+}
+
+.admin-navbar .nav-link,
+.admin-navbar .navbar-brand,
+.admin-navbar .nav-user,
+.admin-navbar .nav-user span,
+.admin-navbar .btn {
+    white-space: nowrap;
+}
+
+.admin-navbar .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+/* Ô tài khoản trên nền trắng */
+.admin-navbar .nav-user {
+    color: var(--ink);
+    background: transparent;
+    padding: 0.25rem 0.7rem 0.25rem 0.25rem;
+    font-size: 0.9rem;
+}
+
+.admin-navbar .nav-user:hover {
+    color: var(--ink);
+    background: #f3efff;
+}
+
+.admin-navbar .nav-user-role {
+    color: var(--muted);
+    font-size: 0.72rem;
+}
+
+.admin-navbar .nav-avatar {
+    width: 32px;
+    height: 32px;
+}
+
+.admin-navbar .nav-logout {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+/* --- Cân đối trên màn rộng: logo trái, menu giữa, tài khoản phải --- */
+@media (min-width: 1200px) {
+    .admin-navbar > .container-fluid,
+    body.theme-admin:not(.auth-page) > .container,
+    body.theme-admin:not(.auth-page) > .container-fluid,
+    body.theme-admin:not(.auth-page) > main.container,
+    body.theme-admin:not(.auth-page) > div > .container,
+    .admin-footer > .container {
+        max-width: var(--admin-max);
+        margin-left: auto;
+        margin-right: auto;
+        padding-left: var(--admin-gutter) !important;
+        padding-right: var(--admin-gutter) !important;
+    }
+
+    .admin-navbar .navbar-nav {
+        flex-wrap: nowrap;
+        margin-left: auto !important;
+        margin-right: auto !important;
+        gap: 0.15rem;
+    }
+
+    .admin-navbar .navbar-collapse > .d-flex {
+        margin-left: 1rem;
+    }
+
+    .admin-navbar .nav-link {
+        height: var(--nav-h);
+        padding: 0 0.7rem !important;
+        font-size: 0.93rem;
+    }
+
+    .admin-navbar .nav-user {
+        height: var(--nav-h);
+    }
+
+    /* Nút đăng xuất chỉ còn icon cho gọn (có tooltip) */
+    .admin-navbar .nav-logout {
+        width: var(--nav-h);
+        height: var(--nav-h);
+        padding: 0 !important;
+        justify-content: center;
+    }
+
+    .admin-navbar .nav-logout .logout-text {
+        display: none;
+    }
+}
+
+/* Màn 1200–1449px: ẩn icon menu để vừa 1 dòng */
+@media (min-width: 1200px) and (max-width: 1449.98px) {
+    .admin-navbar .nav-link {
+        padding: 0 0.55rem !important;
+    }
+
+    .admin-navbar .nav-link i {
+        display: none;
+    }
+}
+
+/* Menu thu gọn (màn nhỏ) */
+@media (max-width: 1199.98px) {
+    .admin-navbar .navbar-collapse {
+        padding-top: 0.75rem;
+    }
+
+    .admin-navbar .nav-link {
+        margin: 0.1rem 0;
+    }
+}
+
+/* ---------------- TIÊU ĐỀ TRANG ---------------- */
+
+body.theme-admin h2 {
+    font-size: 1.55rem;
+    font-weight: 800;
+    letter-spacing: -0.4px;
+}
+
+body.theme-admin .container > .d-flex:first-child,
+body.theme-admin .container-fluid > .d-flex:first-child {
+    margin-bottom: 1.5rem !important;
+}
+
+/* ---------------- BẢNG ---------------- */
+
+/* Bảng bọc trong khung trắng bo góc */
+body.theme-admin .container > .table-responsive,
+body.theme-admin .container-fluid > .table-responsive,
+body.theme-admin .container > form > .table-responsive {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow:
+        0 1px 2px rgba(30, 27, 75, 0.04),
+        0 10px 30px rgba(76, 29, 149, 0.05);
+}
+
+body.theme-admin .table {
+    --bs-table-striped-bg: transparent;
+    --bs-table-bg: transparent;
+}
+
+body.theme-admin .table thead th,
+body.theme-admin .table-dark th,
+body.theme-admin thead.table-dark th {
+    background: #f8f6ff !important;
+    color: #6b6890 !important;
+    border-bottom: 1px solid #ece9f7 !important;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    padding-top: 0.9rem;
+    padding-bottom: 0.9rem;
+}
+
+/* Bỏ đường kẻ dọc của table-bordered cho thoáng */
+body.theme-admin .table-bordered > :not(caption) > * > * {
+    border-width: 0 0 1px 0;
+}
+
+body.theme-admin .table-bordered > :not(caption) > * {
+    border-width: 0;
+}
+
+body.theme-admin .table tbody tr:last-child > * {
+    border-bottom: 0;
+}
+
+body.theme-admin .table tbody td {
+    vertical-align: middle;
+}
+
+body.theme-admin .table tbody tr:hover > * {
+    background: #faf8ff !important;
+}
+
+body.theme-admin .table th:first-child,
+body.theme-admin .table td:first-child {
+    padding-left: 1.4rem;
+}
+
+body.theme-admin .table th:last-child,
+body.theme-admin .table td:last-child {
+    padding-right: 1.4rem;
+}
+
+/* Nút sửa/xóa trong bảng: nhỏ gọn, màu nhạt */
+body.theme-admin .table .btn-sm.btn-warning {
+    background: #fff4dc;
+    color: #b45309;
+    box-shadow: none;
+}
+
+body.theme-admin .table .btn-sm.btn-warning:hover {
+    background: #f59e0b;
+    color: #fff;
+}
+
+body.theme-admin .table .btn-sm.btn-danger {
+    background: #ffe4e8;
+    color: #e11d48;
+    box-shadow: none;
+}
+
+body.theme-admin .table .btn-sm.btn-danger:hover {
+    background: #e11d48;
+    color: #fff;
+}
+
+body.theme-admin .table .btn-sm.btn-info,
+body.theme-admin .table .btn-sm.btn-primary {
+    box-shadow: none;
+}
+
+/* ---------------- CARD & FORM ---------------- */
+
+body.theme-admin .card {
+    border-radius: 18px;
+    box-shadow:
+        0 1px 2px rgba(30, 27, 75, 0.04),
+        0 10px 30px rgba(76, 29, 149, 0.05);
+}
+
+body.theme-admin .card-header {
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+}
+
+body.theme-admin .card-header.bg-primary {
+    border-bottom: 0;
+}
+
+body.theme-admin .form-control,
+body.theme-admin .form-select {
+    background-color: #fff;
+}
+
+/* ---------------- TRANG 403 trong layout mới ---------------- */
+
+body.theme-admin .forbidden-code {
+    font-size: 4.5rem;
+}
+
+/* Cột thao tác không bị xuống dòng */
+body.theme-admin .table td:last-child {
+    white-space: nowrap;
+}
+
+@media (max-width: 575.98px) {
+    body.theme-admin h2 {
+        font-size: 1.3rem;
+    }
+}

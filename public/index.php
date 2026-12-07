@@ -491,7 +491,7 @@ foreach ($products as $product) {
     border: 1px solid var(--brand);
     border-radius: 10px;
     background: transparent;
-    color: var(--brand);
+    color: white;
     font-weight: 600;
     text-align: center;
     text-decoration: none;

@@ -22,6 +22,7 @@
     rel="stylesheet">
 
   <link href="/assets/css/theme.css?v=3" rel="stylesheet">
+  <link href="/assets/css/admin.css?v=4" rel="stylesheet">
 
   <script
     src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js">
